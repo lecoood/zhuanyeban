@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+venv/
+
+# PyInstaller output
+build/
+dist/
+*.spec
+dev/
+验收记录.txt
+samples.py
+test_editor.py
+test_pro.py
+red_sample.py
+
+# Local user media, templates and generated work
+*.casepack
+导出/
+缓存/
+工作库/
+成片/
+样片/
+交付样片/
+源码备份/
+批量版操作图/
+旧版备份/
+内置示例/
+_internal/
+_batch_runtime/
+运行日志.txt
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+
+# Local secrets
+.env
+.env.*
+!.env.example

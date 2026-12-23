@@ -1,0 +1,13 @@
+PyQt5==5.15.11
+PyQt5-Qt5==5.15.2
+PyQt5-sip==12.20.2
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+Pillow==13.0.0
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
+pywin32-ctypes==0.2.3
+packaging==26.4
+pefile==2024.8.26
+altgraph==0.17.5
+setuptools==84.2.1

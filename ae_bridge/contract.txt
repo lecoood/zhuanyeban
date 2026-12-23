@@ -1,0 +1,21 @@
+Python 写出 manifest.json（UTF-8），BuildCase.jsx 读取。Python 导出由主程序负责。
+所有素材路径可为相对 manifest.json 所在目录的路径或本地绝对路径。
+约定如下
+{
+  "name": "示例",
+  "video": "source.mp4",
+  "artwork": "artwork.png",
+  "background": "background.png",
+  "width": 2160,
+  "height": 3840,
+  "fps": 30,
+  "quads": [[[510,120],[1610,120],[1620,2240],[510,2220]],null],
+  "segments": [{"name":"1正","start":0,"end":0,"shot":1,"double":false},{"name":"2加","start":1,"end":1,"shot":1,"double":true}],
+  "masks": {"surface":"surface/000000.png","foreground":"foreground/000000.png","repair":"repair/000000.png","occlusion":"occlusion/000000.png"}
+}
+quads 长度=原片总帧数，0-based 逐帧 TL TR BR BL 四点绝对像素，坐标系为 width × height，null 表示不显示。
+segments 与 media_io._plan 完全一致。按出现顺序从 shot 1 开始连续分组，起止含首尾，double 为布尔值。
+video 是全片，按 width × height 对齐缩放。artwork 建议预先裁切好，JSX 将整图拉伸到 945×1890 预合成。background 选填，按铺满处理。
+masks 四个字段全部可选，均填全片逐帧 PNG 序列首帧路径，各序列单独文件夹，尺寸为 width × height（可等比例缩小），连续编号从 000000.png 开始。
+surface 灰度白=贴图区域（可已包含开孔与手指遮挡），foreground 灰度白=保留原视频前景（有此序列才可见替换背景），repair 透明 RGBA 白点修补图层，occlusion 灰度白=手指前景（若 surface 已扣手指则省略）。
+BuildCase.jsx 在 manifest.json 同目录另存为 名称_AE.aep，已存在则自动加后缀。清单、图片和序列应与 AEP 一起保留。
