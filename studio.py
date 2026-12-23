@@ -1002,7 +1002,18 @@ def main():
                     lib.resize(1220,810);lib.show();app.processEvents()
                     assert not lib.items and lib.grab().save(str(dest/'模板库.png'))
                     lib.reject();w.close();return 0
-                w.drop(next(LIB.glob('T001 *.casepack')))
+                starter=next(LIB.glob('T001 *.casepack'),None)
+                if starter is None:
+                    assert w.grab().save(str(dest/'主界面.png'))
+                    queue=BatchDialog(w,cat)
+                    queue.resize(1320,840);queue.show();app.processEvents()
+                    assert queue.rows.count()==0 and queue.grab().save(str(dest/'批量制版.png'))
+                    queue.reject()
+                    lib=LibraryDialog(w,cat)
+                    lib.resize(1220,810);lib.show();app.processEvents()
+                    assert not lib.items and lib.grab().save(str(dest/'模板库.png'))
+                    lib.reject();w.close();return 0
+                w.drop(starter)
                 assert len(w.d['lightmaps'])>0 and w.video.count==552
                 app.processEvents();assert w.grab().save(str(dest/'主界面.png'))
                 queue=BatchDialog(w,cat)
